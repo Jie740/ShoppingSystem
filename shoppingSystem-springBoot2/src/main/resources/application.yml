@@ -1,0 +1,47 @@
+server:
+  port: 8888
+spring:
+  datasource:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://localhost:3306/shopping_system?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
+      username: root
+      password: 123456
+  redis:
+    host: 192.168.119.137
+    port: 6379
+    password: 123456
+    database: 9
+    timeout: 10000
+    lettuce:
+      pool:
+        max-active: 10
+        min-idle: 1
+        max-idle: 10
+        max-wait: 5s
+logging:
+  level:
+    com.clj: debug
+  pattern:
+    dateformat: HH:mm:SS
+
+#mybatis:
+#mapper-locations:classpath*:mapper/*,xml
+mybatis-plus:
+  type-aliases-package: com.clj.domain
+  global-config:
+    db-config:
+      id-type: auto
+
+knife4j:
+  enable: true
+  openapi:
+    title: 用户管理接口文档
+    email: 740995352@qq.com
+    url: https://www.itcast.cn
+    version: v1.0.0
+    group:
+      default:
+        group-name: :default
+        api-rule: package
+        api-rule-resources:
+          - com.clj.controller
